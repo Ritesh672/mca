@@ -9,6 +9,7 @@ import {
   HelpIcon,
   PlusIcon,
   SparkleIcon,
+  ChevronLeft,
 } from './DashboardIcons.jsx'
 import BrandMark from './BrandMark.jsx'
 

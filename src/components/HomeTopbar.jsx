@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
 import { BellIcon, HelpIcon, SearchIcon, MenuIcon } from './DashboardIcons.jsx'
 
 const HomeTopbar = ({ onMenuClick }) => {
