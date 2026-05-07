@@ -74,6 +74,9 @@ const sectionContent = {
 
 const PortalSection = ({ section }) => {
   const content = sectionContent[section]
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  if (!content) return <div>Section not found</div>
 
   return (
     <>
@@ -82,8 +85,12 @@ const PortalSection = ({ section }) => {
       </Helmet>
 
       <div className="min-h-screen bg-mca-panel font-sans text-mca-ink">
-        <HomeNavbar active={section} />
-        <HomeTopbar />
+        <HomeNavbar 
+          active={section} 
+          isOpen={isMenuOpen} 
+          onClose={() => setIsMenuOpen(false)} 
+        />
+        <HomeTopbar onMenuClick={() => setIsMenuOpen(true)} />
 
         <main className="pt-[68px] lg:ml-[272px]">
           <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-7">
@@ -99,7 +106,7 @@ const PortalSection = ({ section }) => {
                 {content.description}
               </p>
 
-              <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {content.cards.map((card) => (
                   <button
                     className="group flex flex-col justify-between rounded-xl border border-[#e3e8f0] bg-white p-6 text-left transition-all hover:border-mca-blue hover:shadow-[0_8px_30px_rgba(11,92,173,0.08)]"

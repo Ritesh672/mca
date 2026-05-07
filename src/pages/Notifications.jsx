@@ -40,6 +40,7 @@ const notificationsData = [
 
 const Notifications = () => {
   const [activeFilter, setActiveFilter] = useState('All')
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const filteredData = activeFilter === 'All' 
     ? notificationsData 
@@ -52,8 +53,12 @@ const Notifications = () => {
       </Helmet>
 
       <div className="min-h-screen bg-mca-panel font-sans text-mca-ink">
-        <HomeNavbar active="home" />
-        <HomeTopbar />
+        <HomeNavbar 
+          active="home" 
+          isOpen={isMenuOpen} 
+          onClose={() => setIsMenuOpen(false)} 
+        />
+        <HomeTopbar onMenuClick={() => setIsMenuOpen(true)} />
 
         <main className="pt-[68px] lg:ml-[272px]">
           <div className="mx-auto max-w-[1000px] px-4 py-8 sm:px-7">

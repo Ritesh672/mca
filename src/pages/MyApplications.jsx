@@ -38,14 +38,19 @@ const applications = [
 const MyApplications = () => {
   const { isLoggedIn } = useAuth()
   const navigate = useNavigate()
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   if (!isLoggedIn) {
     return (
       <>
         <Helmet><title>Login Required - MCA Saral</title></Helmet>
         <div className="min-h-screen bg-mca-panel font-sans text-mca-ink">
-          <HomeNavbar active="applications" />
-          <HomeTopbar />
+          <HomeNavbar 
+            active="applications" 
+            isOpen={isMenuOpen} 
+            onClose={() => setIsMenuOpen(false)} 
+          />
+          <HomeTopbar onMenuClick={() => setIsMenuOpen(true)} />
           <main className="pt-[68px] lg:ml-[272px] flex items-center justify-center h-[calc(100vh-68px)]">
             <div className="text-center bg-white p-10 rounded-2xl border border-gray-200 shadow-sm max-w-md mx-4">
               <div className="size-20 bg-mca-blue/10 text-mca-blue rounded-full grid place-items-center mx-auto mb-6">
@@ -70,8 +75,12 @@ const MyApplications = () => {
       </Helmet>
 
       <div className="min-h-screen bg-mca-panel font-sans text-mca-ink">
-        <HomeNavbar active="applications" />
-        <HomeTopbar />
+        <HomeNavbar 
+          active="applications" 
+          isOpen={isMenuOpen} 
+          onClose={() => setIsMenuOpen(false)} 
+        />
+        <HomeTopbar onMenuClick={() => setIsMenuOpen(true)} />
 
         <main className="pt-[68px] lg:ml-[272px]">
           <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-7">

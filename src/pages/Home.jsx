@@ -446,6 +446,7 @@ const UpdatesAndResources = () => (
 
 const Home = () => {
   const [activeNav, setActiveNav] = useState('home')
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const { isLoggedIn } = useAuth()
 
   return (
@@ -456,8 +457,13 @@ const Home = () => {
       </Helmet>
 
       <div className="min-h-screen bg-mca-panel font-sans text-mca-ink">
-        <HomeNavbar active={activeNav} onNavigate={setActiveNav} />
-        <HomeTopbar />
+        <HomeNavbar 
+          active={activeNav} 
+          onNavigate={setActiveNav} 
+          isOpen={isMenuOpen} 
+          onClose={() => setIsMenuOpen(false)} 
+        />
+        <HomeTopbar onMenuClick={() => setIsMenuOpen(true)} />
 
         <main className="pt-[68px] lg:ml-[272px]">
           <div className="px-4 py-8 sm:px-7">

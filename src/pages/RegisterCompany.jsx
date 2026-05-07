@@ -60,8 +60,8 @@ const inputClass =
   'min-h-12 w-full rounded-lg border border-gray-200 bg-white px-4 text-[15px] text-mca-ink outline-none transition placeholder:text-gray-400 focus:border-mca-blue focus:shadow-[0_0_0_4px_rgba(24,95,165,0.12)]'
 
 const Stepper = ({ currentStep, setCurrentStep }) => (
-  <div className="mb-14 mt-10">
-    <div className="relative mx-auto grid max-w-5xl grid-cols-5">
+  <div className="mb-10 mt-6 lg:mb-14 lg:mt-10 overflow-x-auto pb-4 scrollbar-none">
+    <div className="relative mx-auto flex min-w-[600px] justify-between px-4">
       <div className="absolute left-[10%] right-[10%] top-6 h-0.5 bg-gray-200" />
       {steps.map((step, index) => {
         const isActive = currentStep === index
@@ -605,6 +605,7 @@ const SubmitStep = ({ form, update, submitted, onSubmit }) => (
 
 const RegisterCompany = () => {
   const [currentStep, setCurrentStep] = useState(0)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [form, setForm] = useState(initialForm)
   const [submitted, setSubmitted] = useState(false)
 
@@ -674,8 +675,12 @@ const RegisterCompany = () => {
       </Helmet>
 
       <div className="min-h-screen bg-mca-panel font-sans text-mca-ink">
-        <HomeNavbar active="applications" />
-        <HomeTopbar />
+        <HomeNavbar 
+          active="applications" 
+          isOpen={isMenuOpen} 
+          onClose={() => setIsMenuOpen(false)} 
+        />
+        <HomeTopbar onMenuClick={() => setIsMenuOpen(true)} />
 
         <main className="pt-[68px] lg:ml-[272px]">
           <div className="mx-auto max-w-[1250px] px-4 py-8 sm:px-7">

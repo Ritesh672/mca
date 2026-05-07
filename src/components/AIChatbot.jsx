@@ -116,10 +116,10 @@ const AIChatbot = () => {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
+    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
       {/* Chat Window */}
       {isOpen && (
-        <div className="mb-2 flex h-[550px] w-[400px] flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/90 shadow-[0_20px_60px_rgba(0,0,0,0.25)] backdrop-blur-2xl transition-all duration-300 animate-in fade-in slide-in-from-bottom-4">
+        <div className="mb-4 flex h-[500px] w-[calc(100vw-48px)] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl animate-in fade-in slide-in-from-bottom-5 sm:w-[400px]">
           {/* Header */}
           <div className="flex items-center justify-between bg-mca-blue p-5 text-white">
             <div className="flex items-center gap-3">

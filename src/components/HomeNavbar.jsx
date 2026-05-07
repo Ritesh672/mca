@@ -22,55 +22,77 @@ const navItems = [
   { key: 'contact', label: 'Contact Us', icon: <SparkleIcon />, to: '/contact-us' },
 ]
 
-const HomeNavbar = ({ active = 'home', onNavigate }) => {
+const HomeNavbar = ({ active = 'home', onNavigate, isOpen, onClose }) => {
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[272px] flex-col border-r border-[#e2e8f0] bg-white lg:flex">
-      <div className="px-6 pb-8 pt-8">
-        <BrandMark compact />
-      </div>
+    <>
+      {/* Mobile Overlay */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden"
+          onClick={onClose}
+        />
+      )}
 
-      <nav className="flex-1 px-4 py-4">
-        {navItems.map(({ key, label, icon, to }) => {
-          const isActive = active === key
-          const classes = `mb-1 flex w-full cursor-pointer items-center gap-3 rounded-lg border-l-[3px] px-4 py-3 text-left text-[15px] no-underline transition ${
-            isActive
-              ? 'border-mca-blue bg-[#eaf3ff] font-semibold text-mca-blue-dark'
-              : 'border-transparent text-[#344054] hover:bg-[#f3f7fc] hover:text-mca-blue'
-          }`
+      <aside className={`fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col border-r border-[#e2e8f0] bg-white transition-transform duration-300 lg:translate-x-0 ${
+        isOpen ? 'translate-x-0' : '-translate-x-full'
+      } lg:flex`}>
+        <div className="flex items-center justify-between px-6 pb-8 pt-8">
+          <BrandMark compact />
+          <button 
+            onClick={onClose}
+            className="grid size-8 place-items-center rounded-lg bg-gray-50 text-gray-400 hover:text-mca-blue lg:hidden"
+          >
+            <ChevronLeft size={20} />
+          </button>
+        </div>
 
-          const content = (
-            <>
-              <span className={isActive ? 'text-mca-blue' : 'text-gray-400'}>{icon}</span>
-              {label}
-            </>
-          )
+        <nav className="flex-1 overflow-y-auto px-4 py-4 custom-scrollbar">
+          {navItems.map(({ key, label, icon, to }) => {
+            const isActive = active === key
+            const classes = `mb-1 flex w-full cursor-pointer items-center gap-3 rounded-lg border-l-[3px] px-4 py-3 text-left text-[15px] no-underline transition ${
+              isActive
+                ? 'border-mca-blue bg-[#eaf3ff] font-semibold text-mca-blue-dark'
+                : 'border-transparent text-[#344054] hover:bg-[#f3f7fc] hover:text-mca-blue'
+            }`
 
-          return to ? (
-            <Link className={classes} key={key} to={to}>
-              {content}
-            </Link>
-          ) : (
-            <button
-              className={classes}
-              key={key}
-              onClick={() => onNavigate?.(key)}
-              type="button"
-            >
-              {content}
-            </button>
-          )
-        })}
-      </nav>
+            const content = (
+              <>
+                <span className={isActive ? 'text-mca-blue' : 'text-gray-400'}>{icon}</span>
+                {label}
+              </>
+            )
 
-      <div className="border-t border-gray-100 px-4 py-6">
-        <Link
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-mca-blue px-4 py-3 text-base font-medium text-white no-underline shadow-sm hover:bg-mca-blue-dark"
-          to="/register-company"
-        >
-          <PlusIcon /> New Application
-        </Link>
-      </div>
-    </aside>
+            return to ? (
+              <Link className={classes} key={key} to={to} onClick={onClose}>
+                {content}
+              </Link>
+            ) : (
+              <button
+                className={classes}
+                key={key}
+                onClick={() => {
+                  onNavigate?.(key)
+                  onClose?.()
+                }}
+                type="button"
+              >
+                {content}
+              </button>
+            )
+          })}
+        </nav>
+
+        <div className="border-t border-gray-100 px-4 py-6">
+          <Link
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-mca-blue px-4 py-3 text-base font-medium text-white no-underline shadow-sm hover:bg-mca-blue-dark"
+            to="/register-company"
+            onClick={onClose}
+          >
+            <PlusIcon /> New Application
+          </Link>
+        </div>
+      </aside>
+    </>
   )
 }
 

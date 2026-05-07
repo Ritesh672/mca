@@ -1,20 +1,25 @@
-import { Link } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext.jsx'
+import { BellIcon, HelpIcon, SearchIcon, MenuIcon } from './DashboardIcons.jsx'
 
-import { BellIcon, HelpIcon, SearchIcon } from './DashboardIcons.jsx'
-
-const HomeTopbar = () => {
+const HomeTopbar = ({ onMenuClick }) => {
   const { isLoggedIn, user, logout } = useAuth()
 
   return (
     <header className="fixed left-0 right-0 top-0 z-30 flex h-[68px] items-center gap-3 border-b border-[#e2e8f0] bg-white px-4 shadow-[0_1px_3px_rgba(16,24,40,0.04)] lg:left-[272px] lg:px-7">
+      <button
+        onClick={onMenuClick}
+        className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#f3f7fc] text-mca-ink lg:hidden"
+        aria-label="Open menu"
+      >
+        <MenuIcon />
+      </button>
+
       <div className="flex h-11 w-full max-w-[480px] items-center gap-3 rounded-2xl bg-[#f3f7fc] px-4">
         <span className="text-[#6b7f99]">
-          <SearchIcon />
+          <SearchIcon size={18} />
         </span>
         <input
           className="w-full bg-transparent text-[15px] text-mca-ink outline-none placeholder:text-[#8392a8]"
-          placeholder="Search companies or filings..."
+          placeholder="Search..."
         />
       </div>
 
